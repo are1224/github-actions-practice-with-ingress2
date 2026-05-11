@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-spring
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web-deploy
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: web-deploy
+    spec:
+      containers:
+      - name: nginx-d
+        image: daisycrown/nginx-test:202604293
+        ports:
+        - containerPort: 80
+
+      - name: spring-web
+        image: daisycrown/kubetest_was:20260428
+        ports:
+        - containerPort: 8080
